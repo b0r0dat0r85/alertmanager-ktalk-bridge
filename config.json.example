@@ -1,0 +1,24 @@
+{
+  "server": {
+    "listen": ":8080",
+    "path": "/alertmanager",
+    "read_timeout": "10s",
+    "write_timeout": "15s",
+    "idle_timeout": "60s",
+    "read_header_timeout": "5s",
+    "inbound_bearer_token": ""
+  },
+  "ktalk": {
+    "webhook_url": "https://chat.ktalk.ru/_matrix/client/strangler/api/v1/bot/YOUR_JWT_TOKEN/send_message",
+    "timeout": "10s",
+    "headers": {},
+    "room_id": "!your-room-id:example.com",
+    "thread_id": null,
+    "format": "plain",
+    "mentions": [
+      "@oncall:host",
+      "@devops:host"
+    ],
+    "message_template": "[{{ .Status | upper }}] {{ index .CommonLabels \"alertname\" | default \"alerts\" }}\nReceiver: {{ .Receiver }}\nAlerts in group: {{ len .Alerts }}\nExternal URL: {{ .ExternalURL }}\n\n{{- range .Alerts }}\n- alertname: {{ index .Labels \"alertname\" }}\n  severity: {{ index .Labels \"severity\" }}\n  instance: {{ index .Labels \"instance\" }}\n  summary: {{ index .Annotations \"summary\" }}\n  description: {{ index .Annotations \"description\" }}\n  status: {{ .Status }}\n  startsAt: {{ .StartsAt }}\n  generatorURL: {{ .GeneratorURL }}\n{{ end }}"
+  }
+}
